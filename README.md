@@ -1,37 +1,38 @@
-<div align="center">
+<p align="center"><img src="assets/banner.svg" width="100%" alt="DersLoop: Turn course notes into swipeable cards / Ders notunu kaydırmalık kartlara çevir"></p>
 
-<img src="assets/banner.svg" alt="DersLoop — Stop scrolling. Start learning." width="100%" />
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js_15-0a0f24?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/React_19-0a0f24?style=flat-square&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript_5-0a0f24?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/PostgreSQL_16-0a0f24?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16">
+  <img src="https://img.shields.io/badge/Prisma_6-0a0f24?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 6">
+  <img src="https://img.shields.io/badge/Electron_35-0a0f24?style=flat-square&logo=electron&logoColor=white" alt="Electron 35">
+  <img src="https://img.shields.io/badge/MVP-0a0f24?style=flat-square" alt="MVP">
+</p>
 
-# DersLoop
+<p align="center">
+  <a href="#how-it-works">How it works</a> · <a href="#features">Features</a> · <a href="#quick-start">Quick start</a> · <a href="#ai-configuration">AI setup</a> · <a href="#architecture">Architecture</a> · <a href="#türkçe">Türkçe</a>
+</p>
 
-**Turn course notes into bite-sized lessons, swipeable cards and listenable reviews.**
+<p align="center">
+  <img src="assets/screenshots/upload.webp" width="24%" alt="Upload screen: drop a PDF, DOCX, PPTX or TXT file">
+  <img src="assets/screenshots/library.webp" width="24%" alt="Library with three sample courses, each with Watch and Podcast buttons">
+  <img src="assets/screenshots/card.webp" width="24%" alt="A full-screen learning card with a key point, bookmark, podcast and share buttons">
+  <img src="assets/screenshots/podcast.webp" width="24%" alt="Podcast player with the script below it">
+</p>
 
-![Next.js](https://img.shields.io/badge/Next.js-15-151521?style=flat-square&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-19-20232a?style=flat-square&logo=react)
-![Electron](https://img.shields.io/badge/Electron-35-232c3c?style=flat-square&logo=electron)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169e1?style=flat-square&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-6-2d3748?style=flat-square&logo=prisma)
-![Status](https://img.shields.io/badge/Status-MVP-a78bfa?style=flat-square)
-
-[Overview](#overview) · [Features](#features) · [Quick start](#quick-start) · [AI configuration](#ai-configuration) · [Architecture](#architecture) · [Türkçe](#türkçe)
-
-</div>
-
----
-
-## Overview
+<p align="center"><sub>Upload, library, card feed and podcast. Captured locally in mock mode with sample notes.</sub></p>
 
 Studying from a long document can feel overwhelming. DersLoop explores a different approach: take course notes and turn them into a sequence of short, focused learning cards and a podcast-style review. Its interface is built around familiar vertical swipe gestures rather than a traditional document viewer.
 
 Built for students, the project combines a responsive Turkish-language web experience, an Electron desktop wrapper and an optional AI generation pipeline in one TypeScript monorepo.
 
 > [!IMPORTANT]
-> DersLoop is an MVP intended for local development and evaluation. The banner illustrates the product concept; it is not an application screenshot. Learning cards are text-based, not generated video files. No public hosted demo or verified production release is claimed.
+> DersLoop is an MVP for local development. Learning cards are text, not generated video files. There’s no hosted demo yet.
 
-## The learning loop
+## How it works
 
-![Upload notes, generate content, swipe through cards, listen to reviews](assets/workflow.svg)
+
 
 1. Register or sign in to your local instance.
 2. Upload a course document with a title and optional description/category.
@@ -41,7 +42,7 @@ Built for students, the project combines a responsive Turkish-language web exper
 
 ## Features
 
-![DersLoop feature overview](assets/features.svg)
+
 
 | Capability | Current implementation |
 | --- | --- |
@@ -58,8 +59,6 @@ Built for students, the project combines a responsive Turkish-language web exper
 The PWA manifest is present, but offline support is not implemented or verified. Share and podcast skip controls in the current UI are placeholders.
 
 ## Quick start
-
-### Option A — Local development (recommended)
 
 **Requirements:** Node.js 20 or later recommended (repository engine declares 18+), npm, and PostgreSQL 16. Docker Compose can provide the database.
 
@@ -92,7 +91,8 @@ Open **[http://localhost:3001](http://localhost:3001)**.
 
 For local admin access, the demo seed in [`packages/database/prisma/seed.ts`](packages/database/prisma/seed.ts) defines a sample administrator. Replace that default before using a shared or public environment.
 
-### Option B — Docker Compose
+<details>
+<summary><b>Run it with Docker Compose</b></summary>
 
 ```bash
 git clone https://github.com/mwerrtt/dersloop.git
@@ -103,9 +103,12 @@ docker compose up --build
 The Compose configuration maps host port **3001** to container port 3000. PostgreSQL uses host port 5432. It explicitly selects mock AI mode. The entrypoint attempts Prisma migrations; it does not automatically run the admin/prompt seed. For seed data, use the local workspace commands against the running database.
 
 > [!WARNING]
-> The Docker workflow is documented from source and has not been executed for this README. The supplied Compose environment contains development-only secrets and published ports; do not expose it publicly. The entrypoint also suppresses migration failures, so check logs and schema readiness if startup fails.
+> The Docker setup hasn’t been tested end to end. The supplied Compose environment contains development-only secrets and published ports; do not expose it publicly. The entrypoint also suppresses migration failures, so check logs and schema readiness if startup fails.
 
-### Desktop application
+</details>
+
+<details>
+<summary><b>Run the desktop app</b></summary>
 
 Keep the web server running. In a second terminal at the repository root:
 
@@ -124,7 +127,9 @@ npm run build:mac --workspace=apps/desktop
 npm run build:win --workspace=apps/desktop
 ```
 
-Platform-specific build requirements apply. Installers and signing/notarization have not been verified.
+Platform-specific build requirements apply. Installers, signing and notarization haven’t been tested.
+
+</details>
 
 ## AI configuration
 
@@ -150,7 +155,7 @@ When using Docker, modify its service environment or supply an appropriate Compo
 
 ## Architecture
 
-![DersLoop architecture overview](assets/architecture.svg)
+
 
 ```mermaid
 flowchart LR
@@ -168,7 +173,23 @@ flowchart LR
 
 The upload route stores the submitted file, extracts text, generates learning content and persists the lesson, cards and podcast script. The authenticated API also serves courses, saved cards and administration. Shared types and the database client live in separate npm workspaces.
 
-### Repository map
+<details>
+<summary><b>Technology stack</b></summary>
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS 3, Framer Motion |
+| Backend | Next.js Route Handlers, Zod |
+| Database | PostgreSQL 16, Prisma 6 |
+| Authentication | jose JWT, HTTP-only cookies, bcryptjs |
+| Documents | pdf-parse, Node.js file system |
+| Desktop | Electron 35, Electron Builder |
+| Infrastructure | Docker Compose, npm workspaces |
+
+</details>
+
+<details>
+<summary><b>Repository map</b></summary>
 
 ```text
 dersloop/
@@ -187,19 +208,10 @@ dersloop/
 └── .env.example
 ```
 
-### Technology stack
+</details>
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS 3, Framer Motion |
-| Backend | Next.js Route Handlers, Zod |
-| Database | PostgreSQL 16, Prisma 6 |
-| Authentication | jose JWT, HTTP-only cookies, bcryptjs |
-| Documents | pdf-parse, Node.js file system |
-| Desktop | Electron 35, Electron Builder |
-| Infrastructure | Docker Compose, npm workspaces |
-
-### Main routes
+<details>
+<summary><b>Main routes</b></summary>
 
 | Route | Purpose |
 | --- | --- |
@@ -214,25 +226,27 @@ dersloop/
 | `/api/courses` | Course operations |
 | `/api/cards/[id]/save` | Save or unsave a card |
 
-## Development and verification
+</details>
+
+## Development
 
 ```bash
 npm run db:generate
 npm run build
 ```
 
-The repository does not currently declare a root automated test suite or include a CI workflow. Build commands, desktop packaging and end-to-end flows were not run for this documentation revision.
+There’s no automated test suite or CI workflow yet.
 
 ## Privacy and limitations
 
 - Use non-sensitive sample notes. Uploaded files and extracted text are stored locally by the application and database. Real AI mode sends text to the external provider.
 - Mock content may be generic and is not a substitute for reading the source material. AI-generated lessons can be inaccurate.
 - Replace default secrets and seeded credentials before any public deployment; review authentication, upload limits, storage, rate limiting and dependency security.
-- Full Office document extraction, actual video/audio generation, offline operation and production deployment are not claimed.
+- Full Office document extraction, generated video or audio files, offline use and production deployment aren’t supported yet.
 
 ## Roadmap ideas
 
-These are suggested future improvements, not committed release dates:
+Ideas, with no dates attached:
 
 - [ ] Full DOCX/PPTX text extraction and improved file validation
 - [ ] Clear AI/mock status indicators and generation error recovery
@@ -245,9 +259,7 @@ These are suggested future improvements, not committed release dates:
 
 Report bugs or suggest improvements in [GitHub Issues](https://github.com/mwerrtt/dersloop/issues). Include steps to reproduce, environment details and sanitized sample data. Never share private notes, API keys or session tokens.
 
-The previous README mentioned MIT; a standalone license file was not present at review time. Confirm the intended license with the repository owner before redistribution.
-
----
+This repository doesn’t have a license file yet.
 
 ## Türkçe
 
@@ -258,13 +270,3 @@ Proje Next.js, TypeScript, PostgreSQL ve Prisma üzerine kurulmuştur. Electron 
 **Başlangıç:** Node.js 20+, npm ve PostgreSQL ile yukarıdaki [kurulum adımlarını](#quick-start) uygula. Web uygulaması `http://localhost:3001` adresindedir.
 
 **Mevcut sınırlar:** PDF ve TXT metin çıkarımı mevcut; DOCX/PPTX için örnek içerik kullanılır. Kartlar video dosyası değildir, podcast tarayıcı ses senteziyle okunur. Proje MVP aşamasındadır ve canlı ortam güvenliği doğrulanmamıştır.
-
----
-
-<div align="center">
-
-**Less scrolling. More understanding.**
-
-Developed by [mwerrtt](https://github.com/mwerrtt)
-
-</div>
